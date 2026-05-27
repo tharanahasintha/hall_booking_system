@@ -1,0 +1,54 @@
+/* Hall Booking System – Custom Styles */
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 0.9rem;
+}
+
+/* Navbar active link */
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+}
+
+/* Dashboard hover cards */
+.hover-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.hover-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Table row hover */
+.table-hover tbody tr:hover {
+    background-color: #f8f9ff;
+}
+
+/* Compact alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Input focus ring */
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+/* Card consistent radius */
+.card {
+    border-radius: 10px;
+}
+
+/* Icon box on dashboard */
+.icon-box {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

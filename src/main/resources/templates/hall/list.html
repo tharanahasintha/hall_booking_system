@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Halls')}"></head>
+<body class="bg-light">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h5 class="fw-semibold mb-0">Halls</h5>
+            <small class="text-muted">All active halls</small>
+        </div>
+        <a th:href="@{/halls/new}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>Add Hall
+        </a>
+    </div>
+
+    <!-- Alerts -->
+    <div th:if="${error}" class="alert alert-danger py-2 small" th:text="${error}"></div>
+    <div th:if="${param.success}" class="alert alert-success py-2 small" th:text="${param.success[0]}"></div>
+
+    <!-- Search Bar -->
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body py-2">
+            <form th:action="@{/halls}" method="get" class="row g-2 align-items-end">
+                <div class="col-sm-5">
+                    <label class="form-label small mb-1">Search by Name</label>
+                    <input type="text" name="search" class="form-control form-control-sm"
+                           placeholder="Hall name..." th:value="${search}"/>
+                </div>
+                <div class="col-sm-3">
+                    <label class="form-label small mb-1">Max Capacity</label>
+                    <input type="number" name="capacity" class="form-control form-control-sm"
+                           placeholder="e.g. 100" th:value="${capacity}"/>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-search me-1"></i>Search
+                    </button>
+                    <a th:href="@{/halls}" class="btn btn-sm btn-outline-secondary ms-1">Reset</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th class="ps-3">#</th>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Capacity</th>
+                    <th>Facilities</th>
+                    <th>Status</th>
+                    <th class="text-end pe-3">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${halls == null or #arrays.isEmpty(halls)}">
+                    <td colspan="7" class="text-center text-muted py-4">No halls found.</td>
+                </tr>
+                <tr th:each="hall, stat : ${halls}">
+                    <td class="ps-3 text-muted small" th:text="${stat.count}">1</td>
+                    <td class="fw-medium" th:text="${hall.name}">Hall A</td>
+                    <td class="text-muted small" th:text="${hall.location}">Location</td>
+                    <td>
+                        <span class="badge bg-secondary-subtle text-secondary border">
+                            <i class="bi bi-people me-1"></i>
+                            <span th:text="${hall.capacity}">50</span>
+                        </span>
+                    </td>
+                    <td>
+                        <span th:if="${hall.hasProjector}" class="badge bg-light text-dark border me-1" title="Projector">
+                            <i class="bi bi-projector"></i>
+                        </span>
+                        <span th:if="${hall.hasAc}" class="badge bg-light text-dark border me-1" title="AC">
+                            <i class="bi bi-wind"></i>
+                        </span>
+                        <span th:if="${hall.hasWhiteboard}" class="badge bg-light text-dark border" title="Whiteboard">
+                            <i class="bi bi-easel"></i>
+                        </span>
+                    </td>
+                    <td>
+                        <span th:if="${hall.status}" class="badge bg-success-subtle text-success border">Active</span>
+                        <span th:unless="${hall.status}" class="badge bg-danger-subtle text-danger border">Inactive</span>
+                    </td>
+                    <td class="text-end pe-3">
+                        <a th:href="@{/halls/edit/{id}(id=${hall.id})}"
+                           class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

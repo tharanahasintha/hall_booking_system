@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Bookings')}"></head>
+<body class="bg-light">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h5 class="fw-semibold mb-0">Bookings</h5>
+            <small class="text-muted">All hall reservations</small>
+        </div>
+        <a th:href="@{/bookings/new}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>New Booking
+        </a>
+    </div>
+
+    <!-- Alerts -->
+    <div th:if="${error}" class="alert alert-danger py-2 small" th:text="${error}"></div>
+    <div th:if="${param.success}" class="alert alert-success py-2 small" th:text="${param.success[0]}"></div>
+
+    <!-- Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th class="ps-3">#</th>
+                    <th>Booking For</th>
+                    <th>Hall</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Participants</th>
+                    <th>Status</th>
+                    <th class="text-end pe-3">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${bookings == null or #arrays.isEmpty(bookings)}">
+                    <td colspan="8" class="text-center text-muted py-4">No bookings found.</td>
+                </tr>
+                <tr th:each="b, stat : ${bookings}">
+                    <td class="ps-3 text-muted small" th:text="${stat.count}">1</td>
+                    <td class="fw-medium" th:text="${b.bookingFor}">Meeting</td>
+                    <td class="text-muted small" th:text="${b.hall?.name}">Hall A</td>
+                    <td class="small" th:text="${b.reservedDate}">2026-01-01</td>
+                    <td class="small">
+                        <span th:text="${b.startTime}">09:00</span>
+                        <span th:if="${b.endTime}" class="text-muted"> – <span th:text="${b.endTime}">10:00</span></span>
+                    </td>
+                    <td>
+                        <span class="badge bg-secondary-subtle text-secondary border">
+                            <i class="bi bi-people me-1"></i><span th:text="${b.expectedParticipants}">10</span>
+                        </span>
+                    </td>
+                    <td>
+                        <span th:if="${b.status == true}"  class="badge bg-success-subtle text-success border">Verified</span>
+                        <span th:if="${b.status == false}" class="badge bg-warning-subtle text-warning border">Pending</span>
+                    </td>
+                    <td class="text-end pe-3">
+                        <div class="d-flex justify-content-end gap-1">
+                            <!-- Edit -->
+                            <a th:href="@{/bookings/edit/{id}(id=${b.id})}"
+                               class="btn btn-sm btn-outline-secondary" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <!-- Verify (only when pending) -->
+                            <form th:if="${b.status == false}"
+                                  th:action="@{/bookings/verify/{id}(id=${b.id})}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-success" title="Verify"
+                                        onclick="return confirm('Mark this booking as verified?')">
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+                            </form>
+                            <!-- Cancel (only when verified) -->
+                            <form th:if="${b.status == true}"
+                                  th:action="@{/bookings/cancel/{id}(id=${b.id})}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Cancel"
+                                        onclick="return confirm('Cancel this booking?')">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
